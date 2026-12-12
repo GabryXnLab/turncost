@@ -1,0 +1,19 @@
+{
+  "configs": {
+    "full": {
+      "description": "like a normal session: global and project CLAUDE.md, skills, agents, hooks and plugins of the user",
+      "args": []
+    },
+    "bare": {
+      "description": "--safe-mode: no CLAUDE.md (global and project), no user skills/agents, no hooks, no user plugins",
+      "args": ["--safe-mode"]
+    },
+    "project-only": {
+      "description": "without ~/.claude (global CLAUDE.md, skills, agents, hooks, user plugins); the project's CLAUDE.md and .claude/ remain",
+      "args": ["--setting-sources", "project,local"]
+    }
+  },
+  "probe": {
+    "words": {"EXAMPLEWORD": "a word that appears only in your global CLAUDE.md"}
+  }
+}

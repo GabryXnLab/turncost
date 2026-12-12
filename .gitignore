@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+plugins/claude-code-method/tools/bench/results/*.jsonl
+plugins/claude-code-method/tools/bench/results/log/

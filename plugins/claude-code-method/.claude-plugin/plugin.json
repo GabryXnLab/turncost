@@ -1,0 +1,7 @@
+{
+  "name": "claude-code-method",
+  "version": "0.1.0",
+  "description": "Cost-aware Claude Code workflow: transcript analysis tools, an A/B bench for rules, context and model guard hooks, handoff and decision skills. Cost = turns x context.",
+  "license": "MIT",
+  "keywords": ["cost", "context", "subagents", "hooks", "benchmark", "handoff"]
+}

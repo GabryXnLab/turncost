@@ -1,0 +1,12 @@
+{
+  "name": "claude-code-method",
+  "description": "Cost-aware Claude Code workflow: transcript analysis tools, an A/B bench for rules, context/model guard hooks, handoff and decision skills.",
+  "owner": { "name": "claude-code-method authors" },
+  "plugins": [
+    {
+      "name": "claude-code-method",
+      "source": "./plugins/claude-code-method",
+      "description": "Transcript cost analysis (usage, audit, pace, build times), rule A/B bench, context-guard and agent-model-guard hooks, handoff / decisions / CLAUDE.md governance skills, explorer and usage-analyst agents."
+    }
+  ]
+}
