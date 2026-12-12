@@ -19,7 +19,7 @@ echo "== agent";  python3 $P/usage.py --transcripts $X 11111111 --agent b2 | hea
 echo "== cost";   python3 $P/usage.py --transcripts $X --cost
 echo "== pace";   python3 $P/pace.py --transcripts $X
 echo "== builds"; python3 $P/build_times.py --transcripts $X
-echo "== audit";  python3 $P/audit.py examples/fake-project --transcripts $X --sessions 3
+echo "== audit";  CLAUDE_CONFIG_DIR="$T/config" python3 $P/audit.py examples/fake-project --transcripts $X --sessions 3
 echo "== bench report"; python3 $P/bench.py report examples/bench-results-synthetic.jsonl | tail -4
 echo "== bench check (toy task, no model call)"
 S=$(mktemp -d); bash examples/toy-task/make_toy_repo.sh "$S/t" >/dev/null && mkdir -p "$S/t/bench" && cp $P/bench/configs.json "$S/t/bench/" && CCM_BENCH_DIR="$S/t/bench" python3 $P/bench.py check

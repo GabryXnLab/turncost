@@ -2,7 +2,12 @@
 import json, os, subprocess, sys, tempfile, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HOOKS = os.path.join(ROOT, 'plugins', 'claude-code-method', 'hooks')
+HOOKS = os.path.join(ROOT, 'plugins', 'turnwise', 'hooks')
+
+
+def write(path, text):
+    with open(path, 'w') as f:
+        f.write(text)
 
 
 def run(hook, payload, env=None):
@@ -18,8 +23,8 @@ class ModelGuard(unittest.TestCase):
     def setUp(self):
         self.proj = tempfile.mkdtemp()
         os.makedirs(os.path.join(self.proj, '.claude', 'agents'))
-        open(os.path.join(self.proj, '.claude', 'agents', 'impl.md'), 'w').write('---\nname: impl\nmodel: sonnet\n---\nbody\n')
-        self.env = {'CLAUDE_PROJECT_DIR': self.proj, 'CLAUDE_PLUGIN_ROOT': os.path.join(ROOT, 'plugins', 'claude-code-method'), 'CLAUDE_CONFIG_DIR': self.proj}
+        write(os.path.join(self.proj, '.claude', 'agents', 'impl.md'), '---\nname: impl\nmodel: sonnet\n---\nbody\n')
+        self.env = {'CLAUDE_PROJECT_DIR': self.proj, 'CLAUDE_PLUGIN_ROOT': os.path.join(ROOT, 'plugins', 'turnwise'), 'CLAUDE_CONFIG_DIR': self.proj}
 
     def call(self, **inp):
         return run('agent-model-guard.py', {'tool_input': inp, 'cwd': self.proj}, self.env)
@@ -57,7 +62,7 @@ class ContextGuard(unittest.TestCase):
         self.env = {'CCM_STATE_DIR': os.path.join(self.d, 'state'), 'CLAUDE_PLUGIN_ROOT': ROOT}
 
     def transcript(self, tokens, model='claude-opus-x'):
-        open(self.tp, 'w').write(json.dumps({'type': 'assistant', 'message': {'model': model, 'usage': {'input_tokens': 1, 'cache_read_input_tokens': tokens}}}) + '\n')
+        write(self.tp, json.dumps({'type': 'assistant', 'message': {'model': model, 'usage': {'input_tokens': 1, 'cache_read_input_tokens': tokens}}}) + '\n')
 
     def post(self, tool='Bash', cmd='ls', event='PostToolUse', **extra):
         return run('context-guard.py', dict({'session_id': 's1', 'transcript_path': self.tp, 'tool_name': tool, 'tool_input': {'command': cmd},

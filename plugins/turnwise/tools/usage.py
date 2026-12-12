@@ -107,7 +107,7 @@ def main():
         return
     m = summary('orchestrator', turns, calls, wall, True)
     print(f"session {os.path.basename(sdir)}  orchestrator {m['model']}: {m['turns']} turns, "
-          f"context max {m['ctx_max']//1000}k mean {m['ctx_mean']//1000}k, cache {hit(turns):.0f}%, ~${m['cost']:.0f}")
+          f"context max {m['ctx_max']//1000}k mean {m['ctx_mean']//1000}k, cache {hit(turns):.0f}%, ~${m['cost']:.1f}")
     if turns:
         step = max(1, len(turns) // 12)
         print('  context curve (k):', ' '.join(str(turns[i][0] // 1000) for i in range(0, len(turns), step)))
@@ -125,7 +125,7 @@ def main():
     if subs:
         tot = sum(s['cost'] for s in subs)
         builds = sum(s['cat']['cargo'] + s['cat']['gradle'] + s['cat']['flutter'] + s['cat']['build-test'] for s in subs)
-        print(f"\nsubagents: {len(subs)}, ~${tot:.0f}, {sum(s['hours'] for s in subs):.1f} h, {builds} builds/tests")
+        print(f"\nsubagents: {len(subs)}, ~${tot:.1f}, {sum(s['hours'] for s in subs):.1f} h, {builds} builds/tests")
         by = collections.defaultdict(list)
         for s in subs:
             by[(s['name'], s['model'])].append(s)

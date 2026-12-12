@@ -109,7 +109,7 @@ try:
 except Exception:
     pass
 
-print(f'\n## Last {nses} sessions')
+print(f'\n## Last {nses} sessions', flush=True)
 cmd = [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'usage.py'), '--list', str(nses), '--dir', root]
 if tdir:
     cmd += ['--transcripts', tdir]
