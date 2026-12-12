@@ -23,4 +23,5 @@ echo "== audit";  CLAUDE_CONFIG_DIR="$T/config" python3 $P/audit.py examples/fak
 echo "== bench report"; python3 $P/bench.py report examples/bench-results-synthetic.jsonl | tail -4
 echo "== bench check (toy task, no model call)"
 S=$(mktemp -d); bash examples/toy-task/make_toy_repo.sh "$S/t" >/dev/null && mkdir -p "$S/t/bench" && cp $P/bench/configs.json "$S/t/bench/" && CCM_BENCH_DIR="$S/t/bench" python3 $P/bench.py check
+echo "== public guard (needs a build-kit checkout)"; if [ -r "${BUILD_KIT_DIR:-$HOME/repos/build-kit}/public-sync/sync.py" ]; then scripts/public-guard.sh; else echo "skipped: no build-kit checkout"; fi
 echo "ALL OK"
