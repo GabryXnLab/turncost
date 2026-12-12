@@ -1,7 +1,7 @@
 {
   "name": "turnwise",
   "description": "Cost-aware Claude Code workflow: transcript analysis tools, an A/B bench for rules, context/model guard hooks, handoff and decision skills.",
-  "owner": { "name": "turnwise authors" },
+  "owner": { "name": "turnwise contributors" },
   "plugins": [
     {
       "name": "turnwise",

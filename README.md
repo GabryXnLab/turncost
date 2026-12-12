@@ -1,3 +1,5 @@
+**143 $ against 58 $ in one real session: the orchestrator alone cost ~143 $ (1047 turns, context up to 906k), its 28 subagents 58 $. Cost = turns x context.** Declared in `docs/MEASUREMENTS.md`, not re-verified (the transcripts are private); the tools here reproduce the same kind of figure on your own sessions: `python3 plugins/turnwise/tools/usage.py`.
+
 # turnwise
 
 *(working repository name: `claude-code-method`; the plugin is called `turnwise`, because plugin names starting with `claude-` are reserved.)*
@@ -48,7 +50,7 @@ python3 $P/build_times.py --transcripts $X
 python3 $P/audit.py ~/code/my-project            # fixed context + configuration + recent sessions: start here
 python3 $P/usage.py --dir ~/code/my-project --list 10
 
-# 4. the whole check
+# 4. the whole check (also runs scripts/public-guard.sh when a build-kit checkout is available)
 tests/run.sh
 ```
 
@@ -61,7 +63,7 @@ embedded, overridable table (`--prices`): costs are API-equivalent, for comparin
 - The numbers in the recipe come from **one developer's sessions on a few private projects**, one model generation, autumn 2026. Treat
   them as order-of-magnitude evidence and re-measure on your own transcripts.
 - The bench is a *method*. In the author's history the rule A/B (full vs bare configuration) was only piloted: 1 task, 1 repetition per
-  arm. The full round (3 tasks x 2 configurations x 3 repetitions, up to 18 $) was designed and never run. The toy task here only proves the
+  arm. The full round (3 tasks x 2 configurations x 3 repetitions, up to 18 $) was designed and not run end to end. The toy task here only proves the
   plumbing. Caveats in [docs/BENCH.md](docs/BENCH.md): few small tasks from one repo, the verification rewards the original interface,
   Fisher p pools tasks.
 - Hooks were exercised with piped JSON in `tests/test_hooks.py`; they were **not** exercised here in a live interactive session of the
@@ -72,7 +74,7 @@ embedded, overridable table (`--prices`): costs are API-equivalent, for comparin
 
 ## Status
 
-0.1.0, extracted from a private working setup. Names, paths and project specifics were removed; the scripts were translated and
+0.1.0, extracted from a private working setup. The owner and author fields of the manifests are the placeholder "turnwise contributors" until a publishing identity is chosen; the repository name is provisional. Names, paths and project specifics were removed; the scripts were translated and
 generalised, so they are not byte-identical to the originals.
 
 ## License
