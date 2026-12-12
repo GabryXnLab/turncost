@@ -46,7 +46,7 @@ class ModelGuard(unittest.TestCase):
         self.assertEqual(r.returncode, 0); self.assertEqual(r.stdout, '')
 
     def test_plugin_agent_is_known(self):
-        r = self.call(subagent_type='claude-code-method:explorer', prompt='x')   # defined in the plugin with model: haiku
+        r = self.call(subagent_type='turnwise:explorer', prompt='x')   # defined in the plugin with model: haiku
         self.assertEqual(r.returncode, 0)
 
 

@@ -8,7 +8,7 @@ maxTurns: 60
 ---
 
 Goal: highest quality at the lowest cost. A waste is removed at its cause, never by cutting verification or tests.
-Criteria: docs/RECIPE.md of the claude-code-method repo (the cost law, sections 4-6).
+Criteria: docs/RECIPE.md of the turnwise repo (the cost law, sections 4-6).
 
 Data (the transcripts are too large for `Read` or `cat`; the tools are in `${CLAUDE_PLUGIN_ROOT}/tools/`):
 - `python3 tools/usage.py --list 10`: recent sessions;

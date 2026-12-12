@@ -7,12 +7,12 @@ T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 git ls-files -z | xargs -0 -I{} cp --parents {} "$T" 2>/dev/null || cp -r . "$T"      # clean copy of tracked files
 export CLAUDE_CONFIG_DIR="$T/config"; mkdir -p "$CLAUDE_CONFIG_DIR"
 echo "== validate";  claude plugin validate "$T"
-echo "== install";   claude plugin marketplace add "$T" && claude plugin install claude-code-method@claude-code-method
-claude plugin list | grep -A3 claude-code-method
-claude plugin details claude-code-method | sed -n '1,25p'
+echo "== install";   claude plugin marketplace add "$T" && claude plugin install turnwise@turnwise
+claude plugin list | grep -A3 turnwise
+claude plugin details turnwise | sed -n '1,25p'
 unset CLAUDE_CONFIG_DIR
 echo "== hook tests"; python3 tests/test_hooks.py
-X=examples/fake-transcripts/demo; P=plugins/claude-code-method/tools
+X=examples/fake-transcripts/demo; P=plugins/turnwise/tools
 echo "== usage";  python3 $P/usage.py --transcripts $X
 echo "== list";   python3 $P/usage.py --transcripts $X --list
 echo "== agent";  python3 $P/usage.py --transcripts $X 11111111 --agent b2 | head -4

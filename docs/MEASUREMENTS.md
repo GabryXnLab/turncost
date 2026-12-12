@@ -2,7 +2,7 @@
 
 Everything quoted in the recipe and in the article, with its origin and what it does not show. All sessions are one developer's, on
 private projects, Claude Code, Oct-Dec 2026. The raw transcripts are not published (they contain personal data); the tools in
-`plugins/claude-code-method/tools/` reproduce every figure of this kind on your own sessions.
+`plugins/turnwise/tools/` reproduce every figure of this kind on your own sessions.
 
 | Figure | Origin | Not shown |
 |---|---|---|

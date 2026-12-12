@@ -7,7 +7,7 @@ a rule, before keeping it.
 ## Commands
 
 ```bash
-B=plugins/claude-code-method/tools/bench.py
+B=plugins/turnwise/tools/bench.py
 python3 $B run --dry-run                        # what it would do: copies, commands, caps, verification (does not launch claude)
 python3 $B run                                  # all tasks x full,bare x 3, sonnet, effort medium
 python3 $B run --config full,project-only -n 5 --tasks my-task.json
