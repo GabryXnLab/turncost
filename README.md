@@ -23,7 +23,7 @@ from private sessions that cannot be published (transcripts contain personal dat
 | Claim | Where it comes from | Reproduce |
 |---|---|---|
 | One orchestrator session: 1047 turns, context up to 906k, ~143 $ API-equivalent vs 58 $ for its 28 subagents | one private project, Oct 2026: *declared, not re-verifiable here* | `python3 plugins/turnwise/tools/usage.py` on your own sessions |
-| A subagent with all tools starts at 48k tokens, with a restricted `tools:` list at 16k | same | `tools/usage.py <session> --agent <id>` (first turn's context) |
+| A subagent with all tools starts at 48k tokens, with a restricted `tools:` list at 16k | same | `tools/usage.py <session>` (per-subagent "ctx max") |
 | 12 opus implementers = 52 $ of 69 on items that already had a contract; sonnet ~1.1 $ per agent | one project, Oct 2026: *declared* | `tools/usage.py` (per type and model) |
 | Guards corrected by measuring them: of 58 model blocks the model changed twice; 63% of "N reads in a row" warnings fired for nothing | 30 days, 729 sessions, 2726 subagents: *declared* | same tools on your transcripts |
 | Tools and hooks work as described | this repo | `tests/run.sh` (validates and installs the plugin from a clean copy into a throw-away config dir, runs 16 hook cases, runs every tool on synthetic transcripts, checks the toy bench task) |
