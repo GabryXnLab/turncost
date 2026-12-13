@@ -2,7 +2,7 @@
 import json, os, subprocess, sys, tempfile, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HOOKS = os.path.join(ROOT, 'plugins', 'turnwise', 'hooks')
+HOOKS = os.path.join(ROOT, 'plugins', 'turncost', 'hooks')
 
 
 def write(path, text):
@@ -24,7 +24,7 @@ class ModelGuard(unittest.TestCase):
         self.proj = tempfile.mkdtemp()
         os.makedirs(os.path.join(self.proj, '.claude', 'agents'))
         write(os.path.join(self.proj, '.claude', 'agents', 'impl.md'), '---\nname: impl\nmodel: sonnet\n---\nbody\n')
-        self.env = {'CLAUDE_PROJECT_DIR': self.proj, 'CLAUDE_PLUGIN_ROOT': os.path.join(ROOT, 'plugins', 'turnwise'), 'CLAUDE_CONFIG_DIR': self.proj}
+        self.env = {'CLAUDE_PROJECT_DIR': self.proj, 'CLAUDE_PLUGIN_ROOT': os.path.join(ROOT, 'plugins', 'turncost'), 'CLAUDE_CONFIG_DIR': self.proj}
 
     def call(self, **inp):
         return run('agent-model-guard.py', {'tool_input': inp, 'cwd': self.proj}, self.env)
@@ -51,7 +51,7 @@ class ModelGuard(unittest.TestCase):
         self.assertEqual(r.returncode, 0); self.assertEqual(r.stdout, '')
 
     def test_plugin_agent_is_known(self):
-        r = self.call(subagent_type='turnwise:explorer', prompt='x')   # defined in the plugin with model: haiku
+        r = self.call(subagent_type='turncost:explorer', prompt='x')   # defined in the plugin with model: haiku
         self.assertEqual(r.returncode, 0)
 
 

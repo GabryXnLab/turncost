@@ -1,4 +1,4 @@
 __pycache__/
 *.pyc
-plugins/turnwise/tools/bench/results/*.jsonl
-plugins/turnwise/tools/bench/results/log/
+plugins/turncost/tools/bench/results/*.jsonl
+plugins/turncost/tools/bench/results/log/

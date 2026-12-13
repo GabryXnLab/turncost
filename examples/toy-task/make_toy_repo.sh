@@ -19,7 +19,7 @@ class T(unittest.TestCase):
 unittest.main() if __name__ == "__main__" else None
 PY
 git add . && git commit -qm "add slugify() with a test"
-python3 "$here/../../plugins/turnwise/tools/bench.py" create --repo "$dir/toy" --commit HEAD --id toy-slugify \
+python3 "$here/../../plugins/turncost/tools/bench.py" create --repo "$dir/toy" --commit HEAD --id toy-slugify \
   --command 'python3 -m unittest discover -s tests' \
   --request 'In slug.py add slugify(s): lower-case the words of s (use words()) and join them with "-". Add no dependency.' \
   --out "$dir/bench/tasks/toy-slugify.json"

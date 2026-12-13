@@ -1,6 +1,6 @@
-# CLAUDE.md - turnwise (working name: claude-code-method)
+# CLAUDE.md - turncost
 
-Public repository: a Claude Code plugin (`plugins/turnwise/`) with analysis tools, an A/B bench, two hooks, skills and agents, plus the
+Public repository: a Claude Code plugin (`plugins/turncost/`) with analysis tools, an A/B bench, two hooks, skills and agents, plus the
 method in `docs/`. **Every tracked file is public**: no hostnames, IPs, personal names, absolute home paths or real transcripts. Examples
 use only synthetic data (`examples/`). Language: English.
 

@@ -1,8 +1,6 @@
-**143 $ against 58 $ in one real session: the orchestrator alone cost ~143 $ (1047 turns, context up to 906k), its 28 subagents 58 $. Cost = turns x context.** Declared in `docs/MEASUREMENTS.md`, not re-verified (the transcripts are private); the tools here reproduce the same kind of figure on your own sessions: `python3 plugins/turnwise/tools/usage.py`.
+**143 $ against 58 $ in one real session: the orchestrator alone cost ~143 $ (1047 turns, context up to 906k), its 28 subagents 58 $. Cost = turns x context.** Declared in `docs/MEASUREMENTS.md`, not re-verified (the transcripts are private); the tools here reproduce the same kind of figure on your own sessions: `python3 plugins/turncost/tools/usage.py`.
 
-# turnwise
-
-*(working repository name: `claude-code-method`; the plugin is called `turnwise`, because plugin names starting with `claude-` are reserved.)*
+# turncost
 
 A Claude Code plugin and a method for keeping agent work cheap and predictable, built on one measured law:
 **cost = turns x context**, because every turn re-reads the whole context. It packages
@@ -24,7 +22,7 @@ from private sessions that cannot be published (transcripts contain personal dat
 
 | Claim | Where it comes from | Reproduce |
 |---|---|---|
-| One orchestrator session: 1047 turns, context up to 906k, ~143 $ API-equivalent vs 58 $ for its 28 subagents | one private project, Oct 2026: *declared, not re-verifiable here* | `python3 plugins/turnwise/tools/usage.py` on your own sessions |
+| One orchestrator session: 1047 turns, context up to 906k, ~143 $ API-equivalent vs 58 $ for its 28 subagents | one private project, Oct 2026: *declared, not re-verifiable here* | `python3 plugins/turncost/tools/usage.py` on your own sessions |
 | A subagent with all tools starts at 48k tokens, with a restricted `tools:` list at 16k | same | `tools/usage.py <session>` (per-subagent "ctx max") |
 | 12 opus implementers = 52 $ of 69 on items that already had a contract; sonnet ~1.1 $ per agent | one project, Oct 2026: *declared* | `tools/usage.py` (per type and model) |
 | Guards corrected by measuring them: of 58 model blocks the model changed twice; 63% of "N reads in a row" warnings fired for nothing | 30 days, 729 sessions, 2726 subagents: *declared* | same tools on your transcripts |
@@ -37,11 +35,11 @@ Everything with its limits: [docs/MEASUREMENTS.md](docs/MEASUREMENTS.md). Not sh
 
 ```bash
 # 1. install (needs Claude Code >= 2.1.x)
-claude plugin marketplace add <path-or-git-url-of-this-repo>
-claude plugin install turnwise@turnwise          # or in a session: /plugin marketplace add ... then /plugin
+claude plugin marketplace add GabryXnLab/turncost
+claude plugin install turncost@turncost          # or in a session: /plugin marketplace add ... then /plugin
 
 # 2. try the tools on the synthetic transcripts shipped here (no real data, no model calls)
-X=examples/fake-transcripts/demo; P=plugins/turnwise/tools
+X=examples/fake-transcripts/demo; P=plugins/turncost/tools
 python3 $P/usage.py --transcripts $X             # orchestrator vs subagents, anomalies planted in the fixture
 python3 $P/pace.py  --transcripts $X             # where the wall-clock goes
 python3 $P/build_times.py --transcripts $X
@@ -54,7 +52,7 @@ python3 $P/usage.py --dir ~/code/my-project --list 10
 tests/run.sh
 ```
 
-Skills appear as `/turnwise:handoff`, `/turnwise:analyze-usage`, `/turnwise:decisions`, `/turnwise:claude-md-governance`.
+Skills appear as `/turncost:handoff`, `/turncost:analyze-usage`, `/turncost:decisions`, `/turncost:claude-md-governance`.
 Tools read `~/.claude/projects/` (or `$CLAUDE_CONFIG_DIR`); `--transcripts DIR` points at any folder of session files. Prices are an
 embedded, overridable table (`--prices`): costs are API-equivalent, for comparing sessions, not an invoice.
 
@@ -74,7 +72,7 @@ embedded, overridable table (`--prices`): costs are API-equivalent, for comparin
 
 ## Status
 
-0.1.0, extracted from a private working setup. The owner and author fields of the manifests are the placeholder "turnwise contributors" until a publishing identity is chosen; the repository name is provisional. Names, paths and project specifics were removed; the scripts were translated and
+0.1.0, extracted from a private working setup. The owner and author fields of the manifests are the generic "turncost contributors". Names, paths and project specifics were removed; the scripts were translated and
 generalised, so they are not byte-identical to the originals.
 
 ## License

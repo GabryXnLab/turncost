@@ -8,11 +8,11 @@ commands failing in series (almost always the symptom of an underlying problem).
 
 Only what the orchestrator can act on reaches it: subagents at their context threshold and "4 failed commands in a row".
 
-Never blocks: an error here exits 0 silently. State lives in $CLAUDE_PLUGIN_DATA (or ~/.cache/turnwise).
+Never blocks: an error here exits 0 silently. State lives in $CLAUDE_PLUGIN_DATA (or ~/.cache/turncost).
 """
 import json, os, re, sys, time
 
-STATE_DIR = os.environ.get('CLAUDE_PLUGIN_DATA') or os.path.expanduser('~/.cache/turnwise')
+STATE_DIR = os.environ.get('CLAUDE_PLUGIN_DATA') or os.path.expanduser('~/.cache/turncost')
 USAGE = os.path.join(os.environ.get('CLAUDE_PLUGIN_ROOT', '<plugin>'), 'tools', 'usage.py')
 # (threshold in tokens, repeat every N calls, message)
 MAIN_LEVELS = [
